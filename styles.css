@@ -15,7 +15,7 @@
   --text-body: #425066;
   --text-muted: #64748b;
   --border-soft: #e3e8f2;
-  --radius-lg: 18px;
+  --radius-lg: 26px;
   --shadow-card: 0 10px 26px rgba(11, 36, 89, 0.07);
 }
 
@@ -272,7 +272,7 @@ body {
 .ap-badge {
   background: linear-gradient(155deg, rgba(10, 37, 88, 0.92), rgba(7, 25, 64, 0.96));
   border: 2px solid var(--gold);
-  border-radius: 16px;
+  border-radius: 24px;
   padding: 12px 16px 14px;
   width: 154px;
   text-align: center;
@@ -322,7 +322,7 @@ body {
   font-size: 16px;
   font-weight: 800;
   padding: 11px 22px;
-  border-radius: 16px 16px 0 0;
+  border-radius: 24px 24px 0 0;
   box-shadow: 0 -4px 14px rgba(10, 37, 88, 0.14);
 }
 
@@ -339,7 +339,7 @@ body {
 .booking-card {
   background: #ffffff;
   border: 1px solid #e2e8f2;
-  border-radius: 0 18px 18px 18px;
+  border-radius: 0 26px 26px 26px;
   box-shadow: 0 18px 40px rgba(10, 37, 88, 0.14);
   padding: 22px 24px 20px;
 }
@@ -390,7 +390,7 @@ body {
   height: 44px;
   width: 100%;
   border: 1px solid #d5dde9;
-  border-radius: 10px;
+  border-radius: 14px;
   padding: 0 13px;
   font-family: inherit;
   font-size: 13.5px;
@@ -409,7 +409,7 @@ body {
 .btn-hero-book {
   height: 44px;
   border: none;
-  border-radius: 10px;
+  border-radius: 14px;
   background: linear-gradient(180deg, #ffda29 0%, #f5b800 100%);
   color: var(--text-dark);
   font-family: inherit;
@@ -513,7 +513,7 @@ body {
   align-items: center;
   gap: 8px;
   padding: 11px 20px;
-  border-radius: 12px;
+  border-radius: 18px;
   font-size: 13.5px;
   font-weight: 700;
   color: #ffffff;
@@ -555,7 +555,7 @@ body {
 .overview-card {
   background: #ffffff;
   border: 1px solid #e4e9f3;
-  border-radius: 18px;
+  border-radius: 26px;
   box-shadow: var(--shadow-card);
   padding: 22px 20px;
 }
@@ -641,7 +641,7 @@ body {
 .mini-fleet-item {
   background: #fcfdff;
   border: 1.5px solid #e4e9f3;
-  border-radius: 14px;
+  border-radius: 20px;
   padding: 10px 7px 12px;
   text-align: center;
   cursor: pointer;
@@ -771,7 +771,7 @@ body {
 .service-card {
   background: #ffffff;
   border: 1.5px solid #e6ebf4;
-  border-radius: 16px;
+  border-radius: 24px;
   padding: 28px 26px;
   box-shadow: 0 8px 24px rgba(11, 36, 89, 0.05);
   display: flex;
@@ -1141,7 +1141,7 @@ body {
 
 .why-card {
   background: linear-gradient(155deg, #0b2459 0%, #071940 100%);
-  border-radius: 22px;
+  border-radius: 30px;
   padding: 36px 32px;
   box-shadow: 0 20px 44px rgba(7, 25, 64, 0.22);
 }
@@ -1165,7 +1165,7 @@ body {
   gap: 16px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.11);
-  border-radius: 13px;
+  border-radius: 18px;
   padding: 16px 18px;
 }
 
@@ -1937,7 +1937,7 @@ body {
   width: 100%;
   max-width: 500px;
   background: #ffffff;
-  border-radius: 20px;
+  border-radius: 28px;
   overflow: hidden;
   position: relative;
   box-shadow: 0 24px 60px rgba(4, 17, 44, 0.38);
