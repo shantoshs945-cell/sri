@@ -40,6 +40,138 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.top-strip {
+  height: 34px;
+  background: #08204a;
+  color: #fff;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.top-strip-inner,
+.main-nav-inner {
+  max-width: 1280px;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.top-strip-inner {
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+.top-strip-location,
+.top-strip-actions,
+.top-service {
+  display: flex;
+  align-items: center;
+}
+
+.top-strip-location { gap: 7px; }
+.top-strip-network { margin-left: 90px; font-weight: 700; }
+.top-strip-actions { gap: 9px; }
+.top-service { gap: 5px; font-weight: 700; }
+.top-separator { width: 1px; height: 18px; background: rgba(255,255,255,.3); margin: 0 4px; }
+.top-social {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.top-facebook { background: #1877f2; }
+.top-youtube { background: #e11d48; font-size: 9px; }
+.top-google { background: #fff; color: #4285f4; border-radius: 50%; }
+
+.main-nav {
+  height: 66px;
+  background: #fff;
+  box-shadow: 0 3px 14px rgba(7,25,64,.12);
+  position: relative;
+  z-index: 20;
+}
+
+.main-nav-inner {
+  padding: 0 24px;
+  gap: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  width: 238px;
+  color: var(--navy);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 126px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+}
+
+.brand-mark svg { width: 126px; }
+.brand-copy { width: 112px; margin-left: -20px; position: relative; z-index: 2; }
+.brand-copy strong {
+  display: block;
+  color: #0d3d82;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  line-height: .82;
+  font-style: italic;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.brand-copy span {
+  display: block;
+  color: #bc2a32;
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 900;
+  margin-left: 38px;
+  white-space: nowrap;
+}
+
+.nav-divider { width: 1px; height: 40px; background: #143a74; margin-right: 3px; }
+.nav-links { display: flex; align-items: center; gap: 3px; flex: 1; }
+.nav-links a {
+  color: #18233a;
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 10px 8px;
+  white-space: nowrap;
+  border-radius: 8px;
+}
+.nav-links a.active { color: #fff; background: #09325f; padding: 9px 13px; }
+.nav-links small { font-size: 9px; }
+.nav-contact { display: flex; align-items: center; gap: 8px; }
+.nav-phone,
+.nav-whatsapp {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  border-radius: 10px;
+  white-space: nowrap;
+  padding: 5px 8px;
+}
+.nav-phone { color: #08204a; }
+.nav-phone strong,
+.nav-whatsapp strong { display: block; font-size: 13.5px; line-height: 1.05; }
+.nav-phone small,
+.nav-whatsapp small { display: block; font-size: 10px; line-height: 1.15; }
+.nav-whatsapp { background: #25a95a; color: #fff; padding: 5px 10px; }
+
 .container {
   max-width: 1280px;
   margin: 0 auto;
@@ -51,8 +183,8 @@ body {
    ========================= */
 .hero-section {
   position: relative;
-  min-height: 540px;
-  padding: 28px 24px 160px;
+  min-height: 276px;
+  padding: 22px 24px 92px;
   overflow: hidden;
   background: linear-gradient(125deg, #c6dff2 0%, #dbeaf7 45%, #8cbbe0 100%);
 }
@@ -95,7 +227,7 @@ body {
 }
 
 .hero-pill {
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: 7px;
   background: rgba(255, 255, 255, 0.88);
@@ -111,7 +243,7 @@ body {
 }
 
 .hero-title {
-  font-size: clamp(38px, 4.3vw, 54px);
+  font-size: clamp(38px, 4.0vw, 50px);
   font-weight: 900;
   line-height: 1.08;
   letter-spacing: -0.025em;
@@ -176,7 +308,7 @@ body {
 .booking-zone {
   position: relative;
   z-index: 5;
-  margin-top: -112px;
+  margin-top: -82px;
   padding: 0 24px 12px;
   background: linear-gradient(180deg, transparent 0%, transparent 162px, #ffffff 162px, #ffffff 100%);
 }
