@@ -36,7 +36,7 @@ body {
   color: var(--text-dark);
   background: var(--bg-fleet);
   line-height: 1.5;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -171,6 +171,42 @@ body {
 .nav-phone small,
 .nav-whatsapp small { display: block; font-size: 10px; line-height: 1.15; }
 .nav-whatsapp { background: #25a95a; color: #fff; padding: 5px 10px; }
+
+.nav-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1.5px solid #d5dde9;
+  background: #f8fafd;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 20px;
+  height: 2.2px;
+  background: var(--navy);
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-toggle.is-open span:nth-child(1) {
+  transform: translateY(7.2px) rotate(45deg);
+}
+
+.nav-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.is-open span:nth-child(3) {
+  transform: translateY(-7.2px) rotate(-45deg);
+}
 
 .container {
   max-width: 1280px;
@@ -2146,6 +2182,15 @@ body {
    RESPONSIVE BREAKPOINTS
    ========================= */
 @media (max-width: 1180px) {
+  .top-strip-network {
+    margin-left: 16px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+    padding: 8px 6px;
+  }
+
   .overview-grid {
     grid-template-columns: 1fr;
   }
@@ -2179,6 +2224,58 @@ body {
 }
 
 @media (max-width: 1024px) {
+  .main-nav {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+  }
+
+  .main-nav-inner {
+    justify-content: space-between;
+    padding: 0 16px;
+    gap: 10px;
+  }
+
+  .nav-divider {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 66px;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px 16px 18px;
+    border-top: 1px solid #e4e9f3;
+    box-shadow: 0 16px 32px rgba(7, 25, 64, 0.16);
+    z-index: 79;
+  }
+
+  .nav-links.is-open {
+    display: flex;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+    padding: 11px 14px;
+    border-radius: 10px;
+  }
+
+  .nav-links a.active {
+    padding: 11px 14px;
+  }
+
   .booking-grid-top,
   .booking-grid-bottom {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2211,14 +2308,207 @@ body {
   }
 }
 
+@media (max-width: 768px) {
+  .top-strip {
+    height: auto;
+    padding: 6px 0;
+  }
+
+  .top-strip-inner {
+    padding: 0 14px;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    font-size: 11.5px;
+  }
+
+  .top-strip-network {
+    display: none;
+  }
+
+  .quick-info-strip {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 18px 0 12px;
+  }
+
+  .quick-features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+  }
+
+  .quick-cta-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .btn-quick-wa,
+  .btn-quick-call {
+    justify-content: center;
+    padding: 12px 14px;
+  }
+}
+
 @media (max-width: 680px) {
+  .main-nav {
+    height: 60px;
+  }
+
+  .nav-links {
+    top: 60px;
+  }
+
+  .brand {
+    width: auto;
+  }
+
+  .brand-mark {
+    width: 78px;
+    height: 44px;
+  }
+
+  .brand-mark svg {
+    width: 78px;
+  }
+
+  .brand-copy {
+    width: auto;
+    margin-left: -10px;
+  }
+
+  .brand-copy strong {
+    font-size: 20px;
+  }
+
+  .brand-copy span {
+    font-size: 12px;
+    margin-left: 22px;
+  }
+
+  .nav-phone span,
+  .nav-whatsapp span {
+    display: none;
+  }
+
+  .nav-phone,
+  .nav-whatsapp {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .nav-phone svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .nav-whatsapp svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .nav-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero-section {
+    min-height: 0;
+    padding: 20px 16px 68px;
+  }
+
+  .hero-bg {
+    background-position: 68% bottom;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(227, 239, 250, 0.93) 0%,
+      rgba(232, 242, 251, 0.85) 58%,
+      rgba(235, 244, 252, 0.52) 100%
+    );
+  }
+
+  .hero-pill {
+    display: inline-flex;
+    font-size: 11px;
+    padding: 5px 12px;
+    margin-bottom: 12px;
+  }
+
+  .hero-title {
+    font-size: clamp(30px, 8.5vw, 38px);
+    margin-bottom: 10px;
+  }
+
+  .hero-subtitle {
+    font-size: 13.5px;
+  }
+
   .hero-content {
     flex-direction: column;
+    gap: 14px;
+  }
+
+  .ap-badge {
+    width: 100%;
+    max-width: 310px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: 16px;
+    margin-top: 2px;
+  }
+
+  .ap-map-svg {
+    width: 56px;
+    height: 44px;
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .ap-badge-title {
+    font-size: 12.5px;
+  }
+
+  .ap-badge-title br {
+    display: none;
+  }
+
+  .booking-zone {
+    margin-top: -42px;
+    padding: 0 16px 12px;
+    background: linear-gradient(180deg, transparent 0%, transparent 96px, #ffffff 96px, #ffffff 100%);
+  }
+
+  .booking-tab {
+    font-size: 14.5px;
+    padding: 9px 16px;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .booking-card {
+    padding: 18px 16px;
+    border-radius: 0 18px 18px 18px;
+  }
+
+  .field-group input,
+  .field-group select,
+  .review-form input,
+  .review-form select,
+  .modal-form input {
+    font-size: 16px;
   }
 
   .booking-grid-top,
   .booking-grid-bottom,
-  .mini-fleet-grid,
   .services-grid,
   .fleet-grid,
   .testimonials-grid,
@@ -2228,22 +2518,123 @@ body {
     grid-template-columns: 1fr;
   }
 
+  .mini-fleet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .overview-band {
+    padding: 28px 16px 36px;
+  }
+
+  .services-section,
+  .fleet-section,
+  .about-section,
+  .coverage-section,
+  .testimonials-section {
+    padding: 46px 16px;
+  }
+
+  .section-heading {
+    font-size: clamp(25px, 6.8vw, 33px);
+  }
+
+  .section-sub {
+    font-size: 13.8px;
+  }
+
+  .services-grid,
+  .fleet-header,
+  .coverage-grid,
+  .testimonials-grid {
+    margin-top: 26px;
+    margin-bottom: 0;
+  }
+
+  .fleet-header {
+    margin-bottom: 26px;
+  }
+
+  .vehicle-media {
+    height: 190px;
+  }
+
+  .why-card {
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+
+  .hubs-card {
+    padding: 20px 16px;
+  }
+
+  .city-pill {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+
+  .map-card {
+    min-height: 340px;
+  }
+
+  .map-header {
+    flex-wrap: wrap;
+    padding: 12px 14px;
+  }
+
+  .map-location {
+    font-size: 12.5px;
+  }
+
+  .map-frame-wrap {
+    min-height: 270px;
+  }
+
+  .review-form-card {
+    padding: 18px 16px;
+  }
+
   .review-form {
     grid-template-columns: 1fr;
+  }
+
+  .strip-inner {
+    padding: 24px 16px;
   }
 
   .strip-testimonial {
     flex: 1 1 100%;
   }
 
+  .mini-meta {
+    flex-wrap: wrap;
+  }
+
   .strip-features {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+    gap: 16px 10px;
+    width: 100%;
+  }
+
+  .strip-feature {
+    padding: 4px 6px;
+  }
+
+  .feature-label {
+    white-space: normal;
   }
 
   .strip-feature::after {
     display: none !important;
+  }
+
+  .strip-brand-main {
+    font-size: 26px;
+  }
+
+  .heritage-banner {
+    padding: 24px 16px;
   }
 
   .heritage-inner {
@@ -2252,8 +2643,67 @@ body {
     gap: 16px;
   }
 
+  .heritage-text {
+    padding-bottom: 0;
+  }
+
   .founder-frame {
     border-radius: 16px;
     border-bottom: 3px solid var(--gold);
+  }
+
+  .site-footer {
+    padding: 20px 16px 84px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .footer-sep {
+    display: none;
+  }
+
+  .footer-item {
+    white-space: normal;
+  }
+
+  .whatsapp-fab {
+    width: 52px;
+    height: 52px;
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .whatsapp-fab svg {
+    width: 27px;
+    height: 27px;
+  }
+}
+
+@media (max-width: 440px) {
+  .quick-features,
+  .quick-cta-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .top-strip-actions .top-service,
+  .top-strip-actions .top-separator {
+    display: none;
+  }
+
+  .ap-badge {
+    max-width: none;
+  }
+
+  .vehicle-specs {
+    gap: 6px;
+  }
+
+  .spec-pill {
+    font-size: 11.5px;
+    padding: 4px 9px;
   }
 }

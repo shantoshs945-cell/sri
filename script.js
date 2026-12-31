@@ -43,6 +43,41 @@
   }
 
   // ============================
+  // 00. MOBILE NAV DRAWER
+  // ============================
+  const navToggle = document.getElementById("navToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  if (navToggle && navLinks) {
+    function setMenuOpen(open) {
+      navLinks.classList.toggle("is-open", open);
+      navToggle.classList.toggle("is-open", open);
+      navToggle.setAttribute("aria-expanded", String(open));
+    }
+
+    navToggle.addEventListener("click", (event) => {
+      event.stopPropagation();
+      setMenuOpen(!navLinks.classList.contains("is-open"));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenuOpen(false));
+    });
+
+    document.addEventListener("click", (event) => {
+      if (navLinks.classList.contains("is-open") && !event.target.closest(".main-nav")) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && navLinks.classList.contains("is-open")) {
+        setMenuOpen(false);
+      }
+    });
+  }
+
+  // ============================
   // 0. HERO BOOKING FORM & OVERVIEW
   // ============================
   const heroBookingForm = document.getElementById("heroBookingForm");
