@@ -150,6 +150,8 @@
   // ============================
   // 1. GOOGLE MAPS & CITY HUBS
   // ============================
+  const HQ_EMBED_URL =
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d201220.4740092551!2d81.75596160551989!3d17.042978562268864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a379f1f577df859%3A0xb87f02ecec7b0c33!2sSri%20GOPI%20Taxi%20Travels!5e1!3m2!1sen!2sin!4v1798686713458!5m2!1sen!2sin";
   const cityPillsContainer = document.getElementById("cityPills");
   const mapLabel = document.getElementById("mapLabel");
   const mapExternalLink = document.getElementById("mapExternalLink");
@@ -167,12 +169,17 @@
       btn.textContent = isSelected || btnIsHq ? `${isSelected ? "★ " : ""}${btnCity}` : btnCity;
     });
 
-    const query = `${cityName}, Andhra Pradesh`;
+    const isHeadOffice = isHq || cityName === "Rajanagaram";
+    const query = isHeadOffice
+      ? "Sri GOPI Taxi Travels, Rajanagaram, Andhra Pradesh"
+      : `${cityName}, Andhra Pradesh`;
     const encoded = encodeURIComponent(query);
-    mapLabel.textContent = isHq || cityName === "Rajanagaram"
-      ? `${query} (Head Office)`
-      : `${query} — Active Service Hub`;
-    googleMapFrame.src = `https://maps.google.com/maps?q=${encoded}&t=&z=11&ie=UTF8&iwloc=&output=embed`;
+    mapLabel.textContent = isHeadOffice
+      ? "Rajanagaram, Andhra Pradesh (Head Office)"
+      : `${cityName}, Andhra Pradesh — Active Service Hub`;
+    googleMapFrame.src = isHeadOffice
+      ? HQ_EMBED_URL
+      : `https://maps.google.com/maps?q=${encoded}&t=&z=11&ie=UTF8&iwloc=&output=embed`;
     mapExternalLink.href = `https://www.google.com/maps/search/?api=1&query=${encoded}`;
   }
 
